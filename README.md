@@ -1,7 +1,7 @@
 # مصنّف المستندات الجامعية (offline)
 
 التصنيفات: administration · course · exam · internship · research
-
+<img src="image_fd89e57a.jpg"  />
 ## التثبيت (Kali)
 ```bash
 sudo apt install tesseract-ocr tesseract-ocr-ara tesseract-ocr-fra antiword libreoffice-writer
