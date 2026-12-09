@@ -1,0 +1,184 @@
+└─$ python run_all.py --banchmark
+usage: run_all.py [-h] [--dataset DATASET] [--mode {full,balanced}] [--max-docs MAX_DOCS] [--workers WORKERS] [--force-extract] [--skip-extract] [--skip-benchmark] [--fast] [--app]
+run_all.py: error: unrecognized arguments: --banchmark
+                                                                                                                                                                                                   
+┌──(abdohak47㉿abdohak47)-[~/Desktop/AI docs Classifier]
+└─$ python run_all.py --app      
+
+======================================================================
+▶ استخراج النصوص + CSV
+  $ /usr/bin/python3 1_extract.py --dataset /home/abdohak47/Desktop/AI docs Classifier/dataset
+======================================================================
+276 ملف في 5 تصنيفات — workers=3
+  25/276
+  50/276
+  75/276
+  100/276
+  125/276
+  150/276
+  175/276
+  200/276
+  225/276
+  250/276
+  275/276
+  276/276
+
+ملخص:
+status          ok
+label             
+administration  50
+course          52
+exam            50
+internship      48
+research        76
+
+CSV: /home/abdohak47/Desktop/AI docs Classifier/output/dataset.csv
+TXT: /home/abdohak47/Desktop/AI docs Classifier/output/texts
+✓ استخراج النصوص + CSV (2s)
+
+======================================================================
+▶ تدريب TF-IDF + Naive Bayes
+  $ /usr/bin/python3 2_train_nb.py --mode balanced
+======================================================================
+[nb_tfidf] mode=balanced max_docs=None  train=190 (من 220)  test=55
+label
+research          38
+exam              38
+course            38
+administration    38
+internship        38 
+
+وقت التدريب 1.9s | test accuracy=0.891 | macro-F1=0.894
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/nb_tfidf.joblib
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/nb_tfidf.pkl
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/nb_tfidf.meta.json
+✓ تدريب TF-IDF + Naive Bayes (6s)
+
+======================================================================
+▶ تدريب TF-IDF + CVM + SVM
+  $ /usr/bin/python3 3_train_svm.py --mode balanced
+======================================================================
+[svm_tfidf] mode=balanced max_docs=None  train=190 (من 220)  test=55
+label
+research          38
+exam              38
+course            38
+administration    38
+internship        38 
+
+وقت التدريب 9.8s | test accuracy=0.855 | macro-F1=0.861
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/svm_tfidf.joblib
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/svm_tfidf.pkl
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/svm_tfidf.meta.json
+✓ تدريب TF-IDF + CVM + SVM (18s)
+
+======================================================================
+▶ البنشمارك والرسومات
+  $ /usr/bin/python3 benchmark.py
+======================================================================
+مستندات الاختبار: 55  (split 808d1fcd8d08) — النماذج: nb_tfidf, svm_tfidf
+
+===== nb_tfidf =====
+                precision    recall  f1-score   support
+
+administration       1.00      1.00      1.00        10
+        course       0.69      0.90      0.78        10
+          exam       0.90      0.90      0.90        10
+    internship       1.00      0.80      0.89        10
+      research       0.93      0.87      0.90        15
+
+      accuracy                           0.89        55
+     macro avg       0.90      0.89      0.89        55
+  weighted avg       0.91      0.89      0.89        55
+
+
+===== svm_tfidf =====
+                precision    recall  f1-score   support
+
+administration       1.00      1.00      1.00        10
+        course       0.75      0.90      0.82        10
+          exam       0.69      0.90      0.78        10
+    internship       1.00      0.80      0.89        10
+      research       0.92      0.73      0.81        15
+
+      accuracy                           0.85        55
+     macro avg       0.87      0.87      0.86        55
+  weighted avg       0.88      0.85      0.86        55
+
+
+    model     mode  n_train  accuracy  macro_f1  weighted_f1  ms_per_doc  size_mb
+ nb_tfidf balanced      190    0.8909    0.8936       0.8939      6.0616   1.2094
+svm_tfidf balanced      190    0.8545    0.8609       0.8567     35.3042   9.7862
+McNemar nb_tfidf vs svm_tfidf: 2/0 p=0.5  (لا فرق معنوي)
+
+=== الرسومات ===
+
+▶ توزيع الكلاسات
+  🖼  plots/class_distribution.png
+
+▶ Confusion matrices
+  🖼  plots/confusion_nb_tfidf.png
+  🖼  plots/confusion_svm_tfidf.png
+  🖼  plots/confusion_all_models.png
+
+▶ Confidence
+  🖼  plots/confidence.png
+
+▶ Comparison
+  🖼  plots/comparison.png
+
+▶ Alpha / C search (5-fold)
+  nb_tfidf: أفضل alpha حسب CV = 0.05 (cv_acc=0.789) | الحالي = 0.05
+  svm_tfidf: أفضل C حسب CV = 1.0 (cv_acc=0.837) | الحالي = 1.0
+  🖼  plots/alpha_search.png
+
+▶ Cross-validation (5-fold)
+  nb_tfidf: acc=0.789±0.067  F1=0.786
+  svm_tfidf: acc=0.837±0.051  F1=0.835
+  🖼  plots/cross_validation.png
+
+▶ Learning curve
+  🖼  plots/learning_curve.png
+
+✅ الصور في /home/abdohak47/Desktop/AI docs Classifier/output/benchmark/plots
+   البيانات الخام في /home/abdohak47/Desktop/AI docs Classifier/output/benchmark/data
+✓ البنشمارك والرسومات (531s)
+
+======================================================================
+✅ اكتمل العمل
+  1 extract        2s
+  2 NB             6s
+  3 SVM           18s
+  4 benchmark    531s
+  النماذج : /home/abdohak47/Desktop/AI docs Classifier/models
+  النتائج : /home/abdohak47/Desktop/AI docs Classifier/output/benchmark
+
+======================================================================
+▶ الآب
+  $ /usr/bin/python3 -m streamlit run app.py
+======================================================================
+2026-12-08 11:32:40.696 Uvicorn server started on :::8501
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://192.168.85.172:8501
+
+  Help agents write better Streamlit apps?
+  Install the official Streamlit skills by running streamlit skills in your terminal.
+
+
+✓ Installed:                                                                                                                                                                                       
+  → .agents/skills/developing-with-streamlit
+  → .claude/skills/developing-with-streamlit
+
+✨ Successfully installed to /home/abdohak47/Desktop/AI docs Classifier
+
+Note: Installed skills are symlinks to your local Streamlit environment.
+      They generally should not be committed to git.
+
+Recommended .gitignore snippet:
+  # Streamlit agent skills (environment-specific symlinks)
+  .agents/skills/developing-with-streamlit
+  .claude/skills/developing-with-streamlit
+
