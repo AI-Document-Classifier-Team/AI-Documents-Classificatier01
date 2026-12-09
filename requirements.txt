@@ -1,0 +1,10 @@
+numpy
+pandas
+scikit-learn>=1.3
+joblib
+pymupdf          # قراءة PDF
+python-docx      # قراءة DOCX
+pillow
+pytesseract      # OCR للصور وملفات PDF الممسوحة
+streamlit        # الآب
+matplotlib       # رسم confusion matrix في benchmark.py

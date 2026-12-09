@@ -1,0 +1,154 @@
+┌──(abdohak47㉿abdohak47)-[~/Desktop/AI docs Classifier]
+└─$ python run_all.py 
+
+
+======================================================================
+▶ استخراج النصوص + CSV
+  $ /usr/bin/python3 1_extract.py --dataset /home/abdohak47/Desktop/AI docs Classifier/dataset
+======================================================================
+268 ملف في 5 تصنيفات — workers=3
+  25/268
+  50/268
+  75/268
+  100/268
+  125/268
+  150/268
+  175/268
+  200/268
+  225/268
+  250/268
+  268/268
+
+ملخص:
+status          ok
+label             
+administration  43
+course          49
+exam            51
+internship      48
+research        77
+
+CSV: /home/abdohak47/Desktop/AI docs Classifier/output/dataset.csv
+TXT: /home/abdohak47/Desktop/AI docs Classifier/output/texts
+✓ استخراج النصوص + CSV (2s)
+
+======================================================================
+▶ تدريب TF-IDF + Naive Bayes
+  $ /usr/bin/python3 2_train_nb.py --mode balanced
+======================================================================
+[nb_tfidf] mode=balanced max_docs=None  train=170 (من 213)  test=54
+label
+research          34
+administration    34
+internship        34
+course            34
+exam              34 
+
+وقت التدريب 1.4s | test accuracy=0.778 | macro-F1=0.782
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/nb_tfidf.joblib
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/nb_tfidf.pkl
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/nb_tfidf.meta.json
+✓ تدريب TF-IDF + Naive Bayes (5s)
+
+======================================================================
+▶ تدريب TF-IDF + CVM + SVM
+  $ /usr/bin/python3 3_train_svm.py --mode balanced
+======================================================================
+[svm_tfidf] mode=balanced max_docs=None  train=170 (من 213)  test=54
+label
+research          34
+administration    34
+internship        34
+course            34
+exam              34 
+
+وقت التدريب 7.0s | test accuracy=0.852 | macro-F1=0.865
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/svm_tfidf.joblib
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/svm_tfidf.pkl
+saved: /home/abdohak47/Desktop/AI docs Classifier/models/svm_tfidf.meta.json
+✓ تدريب TF-IDF + CVM + SVM (14s)
+
+======================================================================
+▶ البنشمارك والرسومات
+  $ /usr/bin/python3 benchmark.py
+======================================================================
+مستندات الاختبار: 54  (split 7af673dae113) — النماذج: nb_tfidf, svm_tfidf
+
+===== nb_tfidf =====
+                precision    recall  f1-score   support
+
+administration       0.82      1.00      0.90         9
+        course       0.57      0.80      0.67        10
+          exam       0.78      0.70      0.74        10
+    internship       0.82      0.90      0.86        10
+      research       1.00      0.60      0.75        15
+
+      accuracy                           0.78        54
+     macro avg       0.80      0.80      0.78        54
+  weighted avg       0.82      0.78      0.78        54
+
+
+===== svm_tfidf =====
+                precision    recall  f1-score   support
+
+administration       1.00      1.00      1.00         9
+        course       0.57      0.80      0.67        10
+          exam       0.82      0.90      0.86        10
+    internship       1.00      1.00      1.00        10
+      research       1.00      0.67      0.80        15
+
+      accuracy                           0.85        54
+     macro avg       0.88      0.87      0.86        54
+  weighted avg       0.89      0.85      0.86        54
+
+
+    model     mode  n_train  accuracy  macro_f1  weighted_f1  ms_per_doc  size_mb
+ nb_tfidf balanced      170    0.7778    0.7821       0.7770      5.6119   1.0719
+svm_tfidf balanced      170    0.8519    0.8648       0.8563     32.1678   9.2737
+McNemar nb_tfidf vs svm_tfidf: 0/4 p=0.125  (لا فرق معنوي)
+
+=== الرسومات ===
+
+▶ توزيع الكلاسات
+  🖼  plots/class_distribution.png
+
+▶ Confusion matrices
+  🖼  plots/confusion_nb_tfidf.png
+  🖼  plots/confusion_svm_tfidf.png
+  🖼  plots/confusion_all_models.png
+
+▶ Confidence
+  🖼  plots/confidence.png
+
+▶ Comparison
+  🖼  plots/comparison.png
+
+▶ Alpha / C search (5-fold)
+  nb_tfidf: أفضل alpha حسب CV = 0.005 (cv_acc=0.765) | الحالي = 0.05
+  svm_tfidf: أفضل C حسب CV = 1.0 (cv_acc=0.829) | الحالي = 1.0
+  🖼  plots/alpha_search.png
+
+▶ Cross-validation (5-fold)
+  nb_tfidf: acc=0.729±0.039  F1=0.733
+  svm_tfidf: acc=0.829±0.034  F1=0.826
+  🖼  plots/cross_validation.png
+
+▶ Learning curve
+  🖼  plots/learning_curve.png
+
+✅ الصور في /home/abdohak47/Desktop/AI docs Classifier/output/benchmark/plots
+   البيانات الخام في /home/abdohak47/Desktop/AI docs Classifier/output/benchmark/data
+✓ البنشمارك والرسومات (338s)
+
+======================================================================
+✅ اكتمل العمل
+  1 extract        2s
+  2 NB             5s
+  3 SVM           14s
+  4 benchmark    338s
+  النماذج : /home/abdohak47/Desktop/AI docs Classifier/models
+  النتائج : /home/abdohak47/Desktop/AI docs Classifier/output/benchmark
+  لتشغيل الآب: streamlit run app.py
+                                                                                                                                                                                                   
+┌──(abdohak47㉿abdohak47)-[~/Desktop/AI docs Classifier]
+└─$ 
