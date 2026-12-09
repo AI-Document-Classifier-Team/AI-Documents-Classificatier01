@@ -16,10 +16,10 @@ A comprehensive machine learning system for automatic document classification an
 
 This project was developed as a collaborative effort by:
 
-*   **HOUACINE ABDELLAH** ([@houacine-abdellah](https://github.com/houacine-abdellah))
-*   **TAREK** ([@tarek-username](https://github.com/TarekBarka))
-*   **RIADH** ([@riadh-username]())
-*   **HAITHEM** ([@haithemmakouf-svg](https://github.com/haithemmakouf-svg))
+*   **HOUACINE ABDELLAH** ([Houacine Abdellah](https://github.com/houacine-abdellah))
+*   **TAREK** ([Tarek Barka](https://github.com/TarekBarka))
+*   **RIADH** ([Riadh Majidi]())
+*   **HAITHEM** ([Haithem Makouf](https://github.com/haithemmakouf-svg))
 
 ## 🎯 Overview
 
