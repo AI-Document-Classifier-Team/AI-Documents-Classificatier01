@@ -12,6 +12,14 @@ A comprehensive machine learning system for automatic document classification an
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
+## 👥 Team Members
+
+This project was developed as a collaborative effort by:
+
+*   **HOUACINE ABDELLAH** ([@houacine-abdellah](https://github.com/houacine-abdellah))
+*   **TAREK** ([@tarek-username](https://github.com/TarekBarka))
+*   **RIADH** ([@riadh-username]())
+*   **HAITHEM** ([@haithemmakouf-svg](https://github.com/haithemmakouf-svg))
 
 ## 🎯 Overview
 
