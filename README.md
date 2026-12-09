@@ -4,11 +4,11 @@
 
 <img src="image_fd89e57a.jpg"  />
 ## التثبيت (Kali)
+
 ```bash
 sudo apt install tesseract-ocr tesseract-ocr-ara tesseract-ocr-fra antiword libreoffice-writer
 pip install -r requirements.txt
 ```
-(`antiword`/`libreoffice` فقط لملفات `.doc`؛ tesseract للصور وPDF الممسوح.)
 
 ## تشغيل كل شيء بأمر واحد
 ```bash
