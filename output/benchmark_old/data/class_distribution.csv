@@ -1,0 +1,6 @@
+label,all docs,test (20%),train · nb_tfidf,train · svm_tfidf
+administration,43,9,34,34
+course,49,10,34,34
+exam,51,10,34,34
+internship,48,10,34,34
+research,76,15,34,34

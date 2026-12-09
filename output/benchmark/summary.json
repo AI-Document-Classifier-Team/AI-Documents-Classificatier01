@@ -1,0 +1,35 @@
+{
+  "split_id": "808d1fcd8d08",
+  "n_test": 55,
+  "results": [
+    {
+      "model": "nb_tfidf",
+      "mode": "balanced",
+      "n_train": 190,
+      "accuracy": 0.8909,
+      "macro_f1": 0.8936,
+      "weighted_f1": 0.8939,
+      "ms_per_doc": 6.0616,
+      "size_mb": 1.2094
+    },
+    {
+      "model": "svm_tfidf",
+      "mode": "balanced",
+      "n_train": 190,
+      "accuracy": 0.8545,
+      "macro_f1": 0.8609,
+      "weighted_f1": 0.8567,
+      "ms_per_doc": 35.3042,
+      "size_mb": 9.7862
+    }
+  ],
+  "mcnemar": [
+    {
+      "a": "nb_tfidf",
+      "b": "svm_tfidf",
+      "only_a_correct": 2,
+      "only_b_correct": 0,
+      "p_value": 0.5
+    }
+  ]
+}

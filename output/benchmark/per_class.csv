@@ -1,0 +1,11 @@
+model,label,precision,recall,f1-score,support
+nb_tfidf,administration,1.0,1.0,1.0,10.0
+nb_tfidf,course,0.692,0.9,0.783,10.0
+nb_tfidf,exam,0.9,0.9,0.9,10.0
+nb_tfidf,internship,1.0,0.8,0.889,10.0
+nb_tfidf,research,0.929,0.867,0.897,15.0
+svm_tfidf,administration,1.0,1.0,1.0,10.0
+svm_tfidf,course,0.75,0.9,0.818,10.0
+svm_tfidf,exam,0.692,0.9,0.783,10.0
+svm_tfidf,internship,1.0,0.8,0.889,10.0
+svm_tfidf,research,0.917,0.733,0.815,15.0

@@ -1,0 +1,6 @@
+true,administration,course,exam,internship,research
+administration,9,0,0,0,0
+course,0,8,2,0,0
+exam,0,1,9,0,0
+internship,0,0,0,10,0
+research,0,5,0,0,10

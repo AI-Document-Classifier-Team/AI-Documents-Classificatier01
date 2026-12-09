@@ -1,0 +1,3 @@
+model,mode,n_train,accuracy,macro_f1,weighted_f1,ms_per_doc,size_mb
+nb_tfidf,balanced,170,0.7963,0.8099,0.8018,6.2888,1.0106
+svm_tfidf,balanced,170,0.8519,0.8648,0.8563,33.3769,9.2753
