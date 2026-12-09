@@ -1,0 +1,19 @@
+{
+  "name": "svm_tfidf",
+  "description": "TF-IDF + CountVectorizer + SVM",
+  "mode": "balanced",
+  "max_docs": null,
+  "n_train": 170,
+  "n_test": 54,
+  "classes": [
+    "administration",
+    "course",
+    "exam",
+    "internship",
+    "research"
+  ],
+  "split_id": "7af673dae113",
+  "fit_seconds": 6.95,
+  "quick_accuracy": 0.8519,
+  "quick_macro_f1": 0.8648
+}
