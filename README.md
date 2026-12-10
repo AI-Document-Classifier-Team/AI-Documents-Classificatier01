@@ -18,7 +18,7 @@ This project was developed as a collaborative effort by:
 
 *   **HOUACINE ABDELLAH** ([Houacine Abdellah](https://github.com/houacine-abdellah))
 *   **TAREK** ([Tarek Barka](https://github.com/TarekBarka))
-*   **RIADH** ([Riadh Majidi]())
+*   **RIADH** ([Riadh Majidi](https://github.com/riadhria05-source))
 *   **HAITHEM** ([Haithem Makouf](https://github.com/haithemmakouf-svg))
 
 ## 🎯 Overview
